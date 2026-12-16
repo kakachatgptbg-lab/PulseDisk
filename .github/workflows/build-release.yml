@@ -1,0 +1,62 @@
+name: Build & Release PulseDisk
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Standalone Windows Executable
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Build PulseDisk (Release)
+        run: cargo build --release
+
+      - name: Package Standalone Artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist\PulseDisk-Windows-x64 -Force
+          Copy-Item target\release\pulsedisk.exe dist\PulseDisk-Windows-x64\PulseDisk.exe
+          Copy-Item rules.json dist\PulseDisk-Windows-x64\rules.json
+          Copy-Item README.md dist\PulseDisk-Windows-x64\README.txt
+          Compress-Archive -Path dist\PulseDisk-Windows-x64\* -DestinationPath dist\PulseDisk-v1.0.0-Windows-x64.zip
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PulseDisk-Windows-x64
+          path: dist/PulseDisk-v1.0.0-Windows-x64.zip
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        with:
+          tag_name: v1.0.0
+          name: PulseDisk v1.0.0 (Windows x64 Standalone)
+          draft: false
+          prerelease: false
+          files: dist/PulseDisk-v1.0.0-Windows-x64.zip
+          body: |
+            ## PulseDisk v1.0.0 Standalone Executable for Windows
+            
+            ### 📥 Download & Usage:
+            1. Download `PulseDisk-v1.0.0-Windows-x64.zip` below.
+            2. Extract the archive.
+            3. Double-click `PulseDisk.exe` to run immediately!
+            
+            *No Rust, .NET, or external runtimes required.*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

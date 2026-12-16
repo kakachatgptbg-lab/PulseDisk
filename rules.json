@@ -1,0 +1,118 @@
+[
+  {
+    "id": "win_temp",
+    "name": "Windows Temp Files",
+    "description": "Temporary user and system runtime files older than 24 hours.",
+    "category": "System",
+    "target_paths": [
+      "%TEMP%",
+      "%WINDIR%\\Temp"
+    ],
+    "min_age_hours": 24,
+    "process_warnings": [],
+    "default_enabled": true
+  },
+  {
+    "id": "nuget_cache",
+    "name": "NuGet Package Cache",
+    "description": "Cached HTTP responses and extracted NuGet packages.",
+    "category": "DevTools",
+    "target_paths": [
+      "%LOCALAPPDATA%\\NuGet\\v3-cache",
+      "%USERPROFILE%\\.nuget\\packages"
+    ],
+    "min_age_hours": 72,
+    "process_warnings": ["devenv.exe", "dotnet.exe"],
+    "default_enabled": false
+  },
+  {
+    "id": "vscode_cache",
+    "name": "Visual Studio Code Caches",
+    "description": "V8 compile caches, GPU cache, and extension workspace logs.",
+    "category": "DevTools",
+    "target_paths": [
+      "%APPDATA%\\Code\\Cache",
+      "%APPDATA%\\Code\\CachedData",
+      "%APPDATA%\\Code\\GPUCache",
+      "%APPDATA%\\Code\\logs"
+    ],
+    "min_age_hours": 12,
+    "process_warnings": ["Code.exe"],
+    "default_enabled": true
+  },
+  {
+    "id": "pip_cache",
+    "name": "Python Pip Cache",
+    "description": "Downloaded wheels and tarballs stored by pip.",
+    "category": "DevTools",
+    "target_paths": [
+      "%LOCALAPPDATA%\\pip\\cache"
+    ],
+    "min_age_hours": 48,
+    "process_warnings": ["python.exe"],
+    "default_enabled": true
+  },
+  {
+    "id": "npm_cache",
+    "name": "NPM Cache",
+    "description": "Cached tarballs and registry metadata stored by npm.",
+    "category": "DevTools",
+    "target_paths": [
+      "%APPDATA%\\npm-cache\\_cacache"
+    ],
+    "min_age_hours": 48,
+    "process_warnings": ["node.exe"],
+    "default_enabled": true
+  },
+  {
+    "id": "crash_dumps",
+    "name": "Windows User Crash Dumps",
+    "description": "Application crash minidumps and crash report archives.",
+    "category": "System",
+    "target_paths": [
+      "%LOCALAPPDATA%\\CrashDumps",
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\WER\\ReportArchive"
+    ],
+    "min_age_hours": 24,
+    "process_warnings": [],
+    "default_enabled": true
+  },
+  {
+    "id": "chrome_cache",
+    "name": "Google Chrome Cache",
+    "description": "Web cache files, Code Cache, and GPUCache for Google Chrome.",
+    "category": "Browsers",
+    "target_paths": [
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Cache",
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Code Cache"
+    ],
+    "min_age_hours": 24,
+    "process_warnings": ["chrome.exe"],
+    "default_enabled": false
+  },
+  {
+    "id": "edge_cache",
+    "name": "Microsoft Edge Cache",
+    "description": "Web cache files, Code Cache, and GPUCache for Microsoft Edge.",
+    "category": "Browsers",
+    "target_paths": [
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Cache",
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Code Cache"
+    ],
+    "min_age_hours": 24,
+    "process_warnings": ["msedge.exe"],
+    "default_enabled": false
+  },
+  {
+    "id": "cargo_cache",
+    "name": "Rust Cargo Registry Cache",
+    "description": "Cached .crate download archives for crates.io dependencies.",
+    "category": "DevTools",
+    "target_paths": [
+      "%USERPROFILE%\\.cargo\\registry\\cache"
+    ],
+    "min_age_hours": 48,
+    "process_warnings": ["cargo.exe", "rustc.exe"],
+    "default_enabled": false
+  }
+]

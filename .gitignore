@@ -1,0 +1,6 @@
+/target
+/dist
+*.log
+logs/
+.env
+.cargo/config.toml
