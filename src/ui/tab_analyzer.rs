@@ -37,7 +37,7 @@ pub fn render_space_analyzer(
     let mut action = AnalyzerAction::None;
 
     if arena.nodes.is_empty() {
-        ui.centered_and_justify(|ui| {
+        ui.centered_and_justified(|ui| {
             ui.label(
                 RichText::new("No disk scan loaded. Please click 'Scan' on the top command bar.")
                     .color(Theme::TEXT_MUTED)

@@ -1,4 +1,4 @@
-use eframe::egui::{self, Color32, CornerRadius, Stroke, Visuals};
+use eframe::egui::{self, Color32, Rounding, Stroke, Visuals};
 
 pub struct Theme;
 
@@ -50,11 +50,11 @@ impl Theme {
         visuals.widgets.active.bg_stroke = Stroke::new(1.0, Self::ACCENT_PRIMARY);
         visuals.widgets.active.fg_stroke = Stroke::new(1.0, Color32::WHITE);
 
-        visuals.window_corner_radius = CornerRadius::same(8);
-        visuals.widgets.noninteractive.corner_radius = CornerRadius::same(6);
-        visuals.widgets.inactive.corner_radius = CornerRadius::same(6);
-        visuals.widgets.hovered.corner_radius = CornerRadius::same(6);
-        visuals.widgets.active.corner_radius = CornerRadius::same(6);
+        visuals.window_rounding = Rounding::same(8.0);
+        visuals.widgets.noninteractive.rounding = Rounding::same(6.0);
+        visuals.widgets.inactive.rounding = Rounding::same(6.0);
+        visuals.widgets.hovered.rounding = Rounding::same(6.0);
+        visuals.widgets.active.rounding = Rounding::same(6.0);
 
         ctx.set_visuals(visuals);
     }

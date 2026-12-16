@@ -1,7 +1,7 @@
 use crate::core::arena::{DiskArena, NodeId};
 use crate::ui::theme::Theme;
 use eframe::egui::{
-    self, Align2, Color32, CornerRadius, FontId, Rect, Sense, Stroke, Ui, Vec2,
+    self, Align2, Color32, FontId, Rect, Rounding, Sense, Stroke, Ui, Vec2,
 };
 use humansize::{format_size, BINARY};
 
@@ -61,7 +61,7 @@ pub fn render_treemap(
     let mut action = TreemapAction::None;
 
     if arena.nodes.is_empty() {
-        ui.centered_and_justify(|ui| {
+        ui.centered_and_justified(|ui| {
             ui.label(
                 egui::RichText::new("No scan data available. Select a drive and click Scan.")
                     .color(Theme::TEXT_MUTED),
@@ -146,7 +146,7 @@ pub fn render_treemap(
         .collect();
 
     if children.is_empty() {
-        painter.rect_filled(canvas_rect, CornerRadius::same(4), Theme::BG_CARD);
+        painter.rect_filled(canvas_rect, Rounding::same(4.0), Theme::BG_CARD);
         painter.text(
             canvas_rect.center(),
             Align2::CENTER_CENTER,
@@ -190,8 +190,8 @@ pub fn render_treemap(
             Stroke::new(1.0, Theme::BG_APP)
         };
 
-        painter.rect_filled(item.rect, CornerRadius::same(2), fill_color);
-        painter.rect_stroke(item.rect, CornerRadius::same(2), stroke);
+        painter.rect_filled(item.rect, Rounding::same(2.0), fill_color);
+        painter.rect_stroke(item.rect, Rounding::same(2.0), stroke);
 
         // Render text label if space permits
         if item.rect.width() > 40.0 && item.rect.height() > 18.0 {

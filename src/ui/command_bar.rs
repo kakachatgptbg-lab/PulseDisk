@@ -55,7 +55,7 @@ pub fn render_command_bar(
         if !drives.is_empty() {
             let current_drive = &drives[state.selected_drive_idx.min(drives.len() - 1)];
 
-            egui::ComboBox::from_id_salt("drive_selector")
+            egui::ComboBox::from_id_source("drive_selector")
                 .width(110.0)
                 .selected_text(RichText::new(&current_drive.root).strong())
                 .show_ui(ui, |ui| {

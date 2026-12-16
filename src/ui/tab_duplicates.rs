@@ -90,7 +90,7 @@ fn render_largest_files(
         if !arena.nodes.is_empty() {
             state.largest_files = arena.top_largest_files(200);
         } else {
-            ui.centered_and_justify(|ui| {
+            ui.centered_and_justified(|ui| {
                 ui.label(
                     RichText::new("No files found. Scan a drive or folder first.")
                         .color(Theme::TEXT_MUTED),
@@ -224,7 +224,7 @@ fn render_duplicate_groups(
     ui.horizontal(|ui| {
         ui.label(RichText::new("Minimum File Size:").strong());
 
-        egui::ComboBox::from_id_salt("dup_min_size")
+        egui::ComboBox::from_id_source("dup_min_size")
             .width(110.0)
             .selected_text(format!("≥ {} MB", state.min_size_mb))
             .show_ui(ui, |ui| {
@@ -322,7 +322,7 @@ fn render_duplicate_groups(
     }
 
     if state.duplicate_groups.is_empty() {
-        ui.centered_and_justify(|ui| {
+        ui.centered_and_justified(|ui| {
             let msg = if state.is_searching_duplicates {
                 "Harnessing BLAKE3 parallel hash pipeline..."
             } else {

@@ -1,6 +1,6 @@
 use crate::core::cleaner::{CleanPlan, CleanReport, CleanRule, SmartCleaner};
 use crate::ui::theme::Theme;
-use eframe::egui::{self, Color32, CornerRadius, RichText, Stroke, Ui};
+use eframe::egui::{self, Color32, RichText, Stroke, Ui};
 use humansize::{format_size, BINARY};
 use std::collections::HashSet;
 
