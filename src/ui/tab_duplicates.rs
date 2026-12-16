@@ -349,10 +349,11 @@ fn render_duplicate_groups(
                 ui.label(RichText::new(group_title).strong().color(Theme::ACCENT_PRIMARY));
                 ui.add_space(2.0);
 
+                let mut selection_changed = false;
                 for file in group.files.iter_mut() {
                     ui.horizontal(|ui| {
                         if ui.checkbox(&mut file.selected_for_delete, "").changed() {
-                            group.enforce_at_least_one_retained();
+                            selection_changed = true;
                         }
 
                         let mod_str = if file.modified_unix > 0 {
@@ -378,6 +379,10 @@ fn render_duplicate_groups(
                                 .size(12.0),
                         );
                     });
+                }
+
+                if selection_changed {
+                    group.enforce_at_least_one_retained();
                 }
             });
 

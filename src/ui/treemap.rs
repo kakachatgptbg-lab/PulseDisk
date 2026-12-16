@@ -250,7 +250,7 @@ fn compute_squarified_layout(
 ) -> Vec<TreemapRect> {
     let mut rects = Vec::new();
     let total_size: u64 = items.iter().map(|(_, s)| *s).sum();
-    if total_size == 0 || bounds.width() <= 1.0 || bounds.height() <= 1.0 {
+    if total_size == 0 || bounds.width() <= 1.0_f32 || bounds.height() <= 1.0_f32 {
         return rects;
     }
 
@@ -332,7 +332,7 @@ fn layout_row(
     arena: &DiskArena,
 ) -> Rect {
     let sum: f64 = row.iter().map(|(_, area, _)| *area).sum();
-    if sum <= 0.0 || bounds.width() <= 0.0 || bounds.height() <= 0.0 {
+    if sum <= 0.0 || bounds.width() <= 0.0_f32 || bounds.height() <= 0.0_f32 {
         return bounds;
     }
 
